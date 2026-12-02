@@ -1,6 +1,6 @@
 {
-  "appId": "com.digitaldelay.studio",
-  "appName": "Digital Delay",
+  "appId": "com.digitaldelay.studio.neon",
+  "appName": "Digital Delay Neon",
   "webDir": "www",
   "bundledWebRuntime": false
 }
