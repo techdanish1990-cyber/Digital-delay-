@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#e9e2cc">
+<title>Digital Delay</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/pedal.css">
+</head>
+<body>
+<div id="app">
+
+  <main id="pedal">
+    <div id="unit">
+      <section id="panel" data-i18n-aria="panel.aria" aria-label="Pedal panel">
+        <div id="strip">
+          <div class="mtr" id="m-in" data-i18n-aria="meter.aria" aria-label="Sound level"><span class="mlab" data-i18n="meter.in">IN</span><span class="mbar"><i></i></span><b class="mclip"></b></div>
+          <div class="mtr" id="m-out" aria-hidden="true"><span class="mlab" data-i18n="meter.out">OUT</span><span class="mbar"><i></i></span><b class="mclip"></b></div>
+          <div id="ledbox"><span id="ledtxt" data-i18n="led.check">CHECK</span><span id="led"></span></div>
+        </div>
+        <div id="knobs">
+          <div class="kbox" id="kb-elevel"><div class="klabel" data-i18n="k.elevel">E.LEVEL</div><div class="knob" id="k-elevel" data-key="elevel"></div><div class="kval" id="v-elevel">5.0</div></div>
+          <div class="kbox" id="kb-fback"><div class="klabel" data-i18n="k.fback">FEEDBACK</div><div class="knob" id="k-fback" data-key="fback"></div><div class="kval" id="v-fback">4.0</div></div>
+          <div class="kbox" id="kb-dtime"><div class="klabel" data-i18n="k.dtime">TIME</div><div class="knob" id="k-dtime" data-key="dtime"></div><div class="kval" id="v-dtime">5.0</div></div>
+        </div>
+        <div id="modewrap">
+          <svg id="modering" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+          <div id="modelabels"></div>
+          <div class="knob big" id="k-mode" data-key="mode"></div>
+        </div>
+        <div class="dtag" id="tag1" data-i18n="dual.long">LONG DELAY</div>
+        <div id="knobs2" aria-hidden="false">
+          <div class="kbox" id="kb-elevel2"><div class="knob" id="k-elevel2" data-key="elevel2"></div><div class="kval" id="v-elevel2">0.0</div></div>
+          <div class="kbox" id="kb-fback2"><div class="knob" id="k-fback2" data-key="fback2"></div><div class="kval" id="v-fback2">0.0</div></div>
+          <div class="kbox" id="kb-dtime2"><div class="knob" id="k-dtime2" data-key="dtime2"></div><div class="kval" id="v-dtime2">0.0</div></div>
+        </div>
+        <div id="modewrap2">
+          <svg id="modering2" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+          <div id="modelabels2"></div>
+          <div class="knob big" id="k-mode2" data-key="mode2"></div>
+          <div id="mrange" aria-hidden="true">200ms</div>
+        </div>
+        <div class="dtag" id="tag2" data-i18n="dual.short">SHORT DELAY</div>
+        <button class="dtap" id="b-tap-short" type="button" data-i18n-aria="tap2.aria" aria-label="Short delay tap tempo"><span data-i18n="tap">TAP</span></button>
+        <div id="notes"><span data-i18n="note.tap">TAP: SET TEMPO</span><span data-i18n="note.hold">HOLD: ECHO LOOP</span></div>
+        <div id="modename"><b id="mn">200ms</b><span id="mms"></span></div>
+      </section>
+
+      <section id="cream">
+        <div id="ctl">
+          <div class="crow">
+            <button class="cbtn" id="b-rec-main" type="button" data-i18n-aria="rec" aria-label="Record"><span class="clab"><b data-i18n="rec.main">RECORD</b><em data-i18n="rec.sub">(LIVE MIC)</em></span><span class="ctile"><i class="rd"></i></span></button>
+            <button class="cbtn r" id="b-pp" type="button" data-flag="pp" aria-pressed="false" data-i18n-aria="pp.aria" aria-label="Ping-pong echo"><span class="clab"><b data-i18n="pp.name">PING-PONG</b><em data-fstate="pp">OFF</em></span><span class="ctile"><span class="ppviz" aria-hidden="true">L<span class="ppt"><i></i></span>R</span></span></button>
+          </div>
+          <div class="crow">
+            <button class="cbtn" id="tap" type="button" data-i18n-aria="tap.aria" aria-label="Tap tempo"><span class="clab"><b data-i18n="tap.tempo">TAP TEMPO</b><em id="tap-bpm">(120 BPM)</em></span><span class="ctile"><span data-i18n="tap">TAP</span></span></button>
+            <button class="cbtn r" id="hold" type="button" aria-pressed="false" data-i18n-aria="hold" aria-label="Hold"><span class="clab"><b data-i18n="hold">HOLD</b><em data-i18n="hold.sub">(ECHO LOOP)</em></span><span class="ctile"><span data-i18n="loop">LOOP</span></span></button>
+          </div>
+          <div class="crow sw"><div class="seg" id="modesw" role="radiogroup" data-i18n-aria="dual.aria" aria-label="Dual Delay"><i class="segth" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true" data-dual="0" data-i18n="dual.single">SINGLE</button><button type="button" role="radio" aria-checked="false" data-dual="1" data-i18n="dual.dual">DUAL</button></div></div>
+        </div>
+        <div id="tline">
+          <h1 id="title">Digital Delay</h1>
+          <div id="tsub">
+            <div id="dev" dir="ltr">Developed by Danish</div>
+            <div id="tbtns">
+              <button class="rbtn lockbtn" id="b-lock" type="button" data-i18n-aria="lock.aria" aria-label="Lock"><svg class="lring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/></svg><svg class="licon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM10 7a2 2 0 0 1 4 0v2h-4z"/></svg><span data-i18n="lock.btn">Lock</span></button>
+            </div>
+            <span id="max" dir="ltr">MAX</span>
+          </div>
+        </div>
+        <div id="footwrap">
+          <button id="foot" type="button" aria-pressed="false" data-i18n-aria="ft.aria" aria-label="ON / OFF footswitch">
+            <span class="ft-logo" aria-hidden="true">DDM<small>DIGITAL DELAY MAX</small></span>
+            <span class="ft-pill"><i class="ft-led"></i><span class="ft-name" data-i18n="ft.bypass">BYPASS</span><b class="ft-state" id="ftstate">ON</b></span>
+          </button>
+        </div>
+      </section>
+      <i id="bypsw" aria-hidden="true"></i>
+    </div>
+  </main>
+
+  <header id="toolbar" role="tablist">
+    <button class="tb" data-open="live" data-i18n-aria="tb.live" aria-label="Live Mic" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg><span data-i18n="tb.live">Live Mic</span></button>
+    <button class="tb" data-open="file" data-i18n-aria="tb.file" aria-label="File Echo" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg><span data-i18n="tb.file">File Echo</span></button>
+    <button class="tb" data-open="presets" data-i18n-aria="tb.presets" aria-label="Presets" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg><span data-i18n="tb.presets">Presets</span></button>
+    <button class="tb" data-open="eq" data-i18n-aria="tb.eq" aria-label="Equalizer" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4v16M12 4v16M18 4v16"/><circle class="kn" cx="6" cy="14" r="2"/><circle class="kn" cx="12" cy="8" r="2"/><circle class="kn" cx="18" cy="15" r="2"/></svg><span data-i18n="tb.eq">Equalizer</span></button>
+    <button class="tb" data-open="devices" data-i18n-aria="tb.setting" aria-label="Settings" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/></svg><span data-i18n="tb.setting">Settings</span></button>
+  </header>
+
+  <footer id="footer">
+    <button id="b-guide-f" class="gpill" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="7.6" r="1.3" fill="currentColor"/></svg><span data-i18n="guide.aria">Guide</span></button>
+    <button id="b-tut-f" class="gpill tut" type="button" data-open="tutorial" data-i18n-aria="tut.title" aria-label="Tutorial"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/></svg><span data-i18n="tut.short">Video</span></button>
+    <button id="trialpill" class="gpill tpill" type="button" hidden></button>
+    <button id="lktrial" class="gpill tpill" type="button" hidden></button>
+    <button id="b-profile-f" class="gpill pfpill" type="button" data-open="profile" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.6 20c.6-4 3.6-6 7.4-6s6.8 2 7.4 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span data-i18n="lk.pf.title">Profile</span></button>
+  </footer>
+
+  <div id="backdrop"></div>
+
+  <!-- PROFILE (lock build) -->
+  <section class="sheet" id="sheet-profile" role="dialog" data-i18n-aria="lk.pf.title" aria-label="Profile">
+    <div class="shead"><h2 data-i18n="lk.pf.title">Profile</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody">
+      <dl class="pf">
+        <dt data-i18n="lk.user">Username</dt><dd><span id="pf-user" dir="ltr"></span></dd>
+        <dt data-i18n="lk.phone">Phone number</dt><dd><span id="pf-phone" dir="ltr"></span></dd>
+        <dt data-i18n="lk.pass">Password</dt><dd><span id="pf-pass" dir="ltr"></span><button class="pf-b pf-eye" id="pf-eye" type="button" aria-pressed="false" data-i18n-aria="lk.show" aria-label="Show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></dd>
+        <dt data-i18n="lk.code.l">Activation code</dt><dd><span id="pf-code" class="pf-long" dir="ltr"></span><button class="pf-b" id="pf-code-copy" type="button" data-i18n="lk.copy" hidden>Copy</button></dd>
+        <dt data-i18n="lk.dev">Device ID</dt><dd><span id="pf-dev" dir="ltr"></span><button class="pf-b" id="pf-dev-copy" type="button" data-i18n="lk.copy">Copy</button></dd>
+        <dt data-i18n="lk.pf.status">Status</dt><dd><b id="pf-status"></b></dd>
+      </dl>
+      <p class="hint" data-i18n="lk.pf.note"></p>
+      <button class="btn wide" id="pf-logout" type="button" data-i18n="lk.logout">Logout</button>
+    </div>
+  </section>
+
+
+  <!-- LIVE MIC -->
+  <section class="sheet page" id="sheet-live" role="dialog" data-i18n-aria="live.title" aria-label="Live mic">
+    <div class="shead"><h2 data-i18n="live.title">Live mic</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody">
+      <p class="warn" data-i18n-html="live.warn"></p>
+      <p class="hint" data-i18n-html="live.hint"></p>
+      <div class="row2">
+        <button class="btn pri" id="b-live" data-i18n="live.start">Live Shuru</button>
+        <button class="btn" id="b-rec" data-i18n="rec">Record</button>
+      </div>
+      <button class="btn wide" id="b-pause" hidden data-i18n="rec.pause">Pause</button>
+      <div class="status" id="live-status" data-sk="live.idle">Ruka hua hai.</div>
+      <div id="chips" aria-live="polite">
+        <span class="chip" id="chip-lat" hidden></span>
+        <span class="chip" id="chip-eng" hidden></span>
+        <span class="chip fbk" id="chip-fbk" hidden></span>
+      </div>
+      <p class="hint note bt" id="bt-note" hidden data-i18n="live.bt"></p>
+      <p class="hint note" id="cap-note" hidden></p>
+      <p class="warn" id="clip-note" hidden data-i18n="meter.clip"></p>
+
+      <div id="result" hidden>
+        <h3 data-i18n="result.title">Aapki recording</h3>
+        <div class="rname"><b id="rec-name"></b><button class="btn sm" id="b-rec-rename" data-i18n="rec.rename">Naam badlo</button></div>
+        <audio id="rec-audio" controls preload="metadata"></audio>
+        <div class="fmtrow"><label for="exp-fmt" data-i18n="exp.fmt">Save format</label>
+          <select id="exp-fmt"><option value="mp3-320">MP3 320 kbps</option><option value="mp3-256">MP3 256 kbps</option><option value="wav-24">WAV 24-bit</option><option value="wav-16">WAV 16-bit</option></select></div>
+        <button class="btn wide tgl ab" id="b-rec-ab" type="button" hidden aria-pressed="false"><span data-i18n="ab.label">Pehle / Baad</span> <b class="tstate">Baad</b></button>
+        <div class="row2">
+          <button class="btn" id="b-rec-save" data-i18n="rec.save">Recording Save</button>
+          <button class="btn" id="b-rec-share" data-i18n="share.wa">WhatsApp pe bhejo</button>
+        </div>
+        <button class="btn wide" id="b-rec-del" data-i18n="rec.del">Recording Delete</button>
+      </div>
+
+      <div id="delbar" hidden>
+        <div class="row2">
+          <button class="btn sm" id="b-del-undo" data-i18n="rec.undodel">Delete Undo</button>
+          <button class="btn sm" id="b-del-redo" data-i18n="rec.redodel">Delete Redo</button>
+        </div>
+        <button class="btn sm wide" id="b-restore" data-i18n="rec.restore">Restore</button>
+        <div class="status" id="rec-count" data-sk="rec.count"></div>
+      </div>
+
+      <div id="fx" hidden>
+        <h3 data-i18n="fx.title">Effect lagake Save</h3>
+        <p class="hint" data-i18n="fx.hint"></p>
+        <div class="mini">
+          <label><span data-i18n="k.elevel">E.LEVEL</span> <input type="range" min="0" max="10" step="0.1" data-mini="elevel"><output data-mout="elevel"></output></label>
+          <label><span data-i18n="k.fback">F.BACK</span> <input type="range" min="0" max="10" step="0.1" data-mini="fback"><output data-mout="fback"></output></label>
+          <label><span data-i18n="k.dtime">D.TIME</span> <input type="range" min="0" max="10" step="0.1" data-mini="dtime"><output data-mout="dtime"></output></label>
+          <label><span data-i18n="k.mode">MODE</span> <select data-mini="mode" id="mini-mode"></select></label>
+        </div>
+        <button class="btn wide tgl pp" type="button" data-flag="pp" aria-pressed="false"><span class="ppviz" aria-hidden="true"><b>L</b><span class="ppt"><i></i></span><b>R</b></span><span data-i18n="pp.name">PING-PONG</span> <b class="tstate" data-fstate="pp">OFF</b></button>
+        <audio id="fx-audio" controls preload="metadata" hidden></audio>
+        <button class="btn wide tgl ab" id="b-fx-ab" type="button" hidden aria-pressed="false"><span data-i18n="ab.label">Pehle / Baad</span> <b class="tstate">Baad</b></button>
+        <div class="row2">
+          <button class="btn" id="b-fx-prev" data-i18n="fx.prev">Preview banao</button>
+          <button class="btn pri" id="b-fx-save" data-i18n="fx.save">Effect lagake Save</button>
+        </div>
+        <button class="btn wide" id="b-fx-share" hidden data-i18n="share.wa">WhatsApp pe bhejo</button>
+      </div>
+      <button class="link" data-open="devices" data-i18n="live.devlink">Mic / Speaker setting kholo</button>
+    </div>
+  </section>
+
+  <!-- FILE ECHO -->
+  <section class="sheet page" id="sheet-file" role="dialog" data-i18n-aria="file.title" aria-label="File echo">
+    <div class="shead"><h2 data-i18n="file.title">File echo</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody">
+      <p class="hint" data-i18n="file.hint"></p>
+      <input type="file" id="file-in" accept="audio/*,video/*" hidden>
+      <button class="btn wide" id="b-pick" data-i18n="file.pick">File Chuno</button>
+      <div class="status" id="file-name" data-sk="file.none">Abhi koi file nahi chuni.</div>
+      <div class="row2">
+        <button class="btn pri" id="b-play" disabled data-i18n="file.play">Chalao</button>
+        <button class="btn" id="b-file-save" disabled data-i18n="file.save">Echo File Save</button>
+      </div>
+      <button class="btn wide tgl" id="b-repeat" type="button" aria-pressed="false"><span data-i18n="rep.label">Repeat / Loop</span> <b id="rep-state" class="tstate">OFF</b></button>
+      <p class="hint" data-i18n="rep.hint"></p>
+      <button class="btn wide tgl ab" id="b-file-ab" type="button" aria-pressed="false" disabled><span data-i18n="ab.label">Pehle / Baad</span> <b class="tstate">Baad</b></button>
+      <p class="hint" data-i18n="ab.hint"></p>
+      <div class="status" id="file-status"></div>
+      <button class="btn wide" id="b-file-share" hidden data-i18n="share.wa">WhatsApp pe bhejo</button>
+      <button class="link" data-open="devices" data-i18n="live.devlink">Mic / Speaker setting kholo</button>
+    </div>
+  </section>
+
+  <!-- TUTORIAL -->
+  <section class="sheet" id="sheet-tutorial" role="dialog" data-i18n-aria="tut.title" aria-label="Tutorial">
+    <div class="shead"><h2 data-i18n="tut.title">Tutorial</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody">
+      <p class="hint" data-i18n="tut.hint"></p>
+      <video id="tut-video" controls playsinline preload="none" src="media/tutorial.mp4"></video>
+      <p class="warn" id="tut-fail" hidden data-i18n="tut.fail"></p>
+    </div>
+  </section>
+
+  <!-- SETTING -->
+  <section class="sheet page" id="sheet-devices" role="dialog" data-i18n-aria="dev.title" aria-label="Setting">
+    <div class="shead"><h2 data-i18n="dev.title">Setting</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody">
+      <div id="plans-sec" hidden>
+        <h3 class="first" data-i18n="set.plans">Plans</h3>
+        <p class="hint" id="plans-line"></p>
+        <button class="btn pri wide" id="b-plans" type="button" data-i18n="set.plans.btn">Plans dekho</button>
+      </div>
+      <h3 class="first" data-i18n="dual.title">Dual Delay</h3>
+      <div class="setbox"><div class="setrow"><span class="setl"><b data-i18n="dual.type">Delay type</b><em data-i18n="dual.hint"></em></span><div class="seg" id="modesw2" role="radiogroup" data-i18n-aria="dual.aria" aria-label="Dual Delay"><i class="segth" aria-hidden="true"></i><button type="button" role="radio" aria-checked="true" data-dual="0" data-i18n="dual.single">SINGLE</button><button type="button" role="radio" aria-checked="false" data-dual="1" data-i18n="dual.dual">DUAL</button></div></div></div>
+
+      <h3 data-i18n="set.volume">Volume</h3>
+      <div class="setbox">
+        <label class="setsl"><span class="sl1"><b data-i18n="set.micboost">Mic boost</b><output id="o-micDb">+0 dB</output></span><input type="range" id="r-micDb" data-boost="micDb" min="0" max="24" step="1" value="0" data-i18n-aria="set.micboost" aria-label="Mic boost"></label>
+        <label class="setsl"><span class="sl1"><b data-i18n="set.outboost">Output boost</b><output id="o-outDb">+0 dB</output></span><input type="range" id="r-outDb" data-boost="outDb" min="0" max="12" step="1" value="0" data-i18n-aria="set.outboost" aria-label="Output boost"></label>
+      </div>
+      <p class="hint" data-i18n="set.boost.hint"></p>
+
+      <h3 data-i18n="set.app">App</h3>
+      <div class="setbox">
+        <button class="setrow btnrow" type="button" data-open="themes"><span data-i18n="set.theme">Theme</span><b id="theme-name"></b></button>
+        <button class="setrow btnrow" id="b-reset" type="button" data-i18n-aria="reset.aria" aria-label="Reset"><span data-i18n="reset.btn">Reset</span><b data-i18n="set.resetall">RESET ALL</b></button>
+      </div>
+
+      <h3 data-i18n="lang.title">Bhasha / Language</h3>
+      <p class="hint" data-i18n="lang.hint"></p>
+      <div id="lang-list" role="group"></div>
+
+      <h3 data-i18n="mode.title">Roop</h3>
+      <div class="modegrp" role="group" data-i18n-aria="mode.title" aria-label="Light / Dark"><button class="abtn" type="button" data-mode="light" data-i18n="mode.light">Light</button><button class="abtn" type="button" data-mode="dark" data-i18n="mode.dark">Dark</button></div>
+
+      <h3 data-i18n="set.awake">Screen on rakho</h3>
+      <button class="btn wide tgl" id="b-awake" type="button" aria-pressed="false"><span data-i18n="set.awake">Screen on rakho</span> <b id="awake-state" class="tstate">OFF</b></button>
+      <p class="hint" data-i18n="set.awake.hint"></p>
+      <h3 data-i18n="pr.title">Problem report</h3>
+      <div class="setbox"><button class="setrow btnrow" id="b-report" type="button"><span data-i18n="pr.btn">Problem report copy karo</span><b data-i18n="pr.btn2">COPY</b></button></div>
+      <p class="hint" data-i18n="pr.hint"></p>
+
+      <h3 data-i18n="hist.title">Undo / Redo</h3>
+      <p class="hint" data-i18n="hist.hint"></p>
+      <div class="row2 histbar"><button class="btn" data-hist="undo" data-i18n="hist.undo">Undo</button><button class="btn" data-hist="redo" data-i18n="hist.redo">Redo</button></div>
+
+      <h3 data-i18n="set.guide">Guide</h3>
+      <p class="hint" data-i18n="set.guide.hint"></p>
+      <button class="btn pri wide" id="b-guide" data-i18n="guide.aria">Guide</button>
+      <button class="btn wide" id="b-tut" type="button" data-open="tutorial" data-i18n="tut.open">Tutorial video</button>
+
+      <h3 data-i18n="aud.title">Audio settings</h3>
+      <div id="aud-list" role="group" data-i18n-aria="aud.title" aria-label="Audio settings">
+        <button class="abtn" type="button" data-aud="auto" data-i18n="aud.auto">Auto</button>
+        <button class="abtn" type="button" data-aud="low" data-i18n="aud.low">Low-latency (native)</button>
+        <button class="abtn" type="button" data-aud="compat" data-i18n="aud.compat">Compatible (old engine)</button>
+      </div>
+      <p class="hint" data-i18n-html="aud.hint"></p>
+
+      <details id="devdet">
+        <summary data-i18n="dev.sum">Mic / Speaker setting</summary>
+        <button class="btn wide" id="b-devices" data-i18n="dev.btn">Devices</button>
+        <label class="fld"><span data-i18n="dev.mic">Mic (input)</span><select id="sel-mic"><option value="">Default mic</option></select></label>
+        <label class="fld"><span data-i18n="dev.spk">Speaker (output)</span><select id="sel-spk"><option value="">Default speaker</option></select></label>
+        <p class="hint" id="dev-note" data-sk="dev.note"></p>
+        <div id="nat-dev" hidden>
+          <p class="hint"><b data-i18n="dn.title">Live engine mic / speaker</b></p>
+          <label class="fld"><span data-i18n="dn.mic">Live mic</span><select id="sel-nmic"><option value="0" data-i18n="dn.auto">Auto</option></select></label>
+          <label class="fld"><span data-i18n="dn.spk">Live speaker</span><select id="sel-nspk"><option value="0" data-i18n="dn.autospk">Auto</option></select></label>
+          <p class="hint" id="dev-note3"></p>
+        </div>
+        <p class="hint note bt" id="dev-note2" hidden></p>
+      </details>
+    </div>
+  </section>
+
+  <!-- PRESETS -->
+  <section class="sheet page" id="sheet-presets" role="dialog" data-i18n-aria="pre.title" aria-label="Presets">
+    <div class="shead"><h2 data-i18n="pre.title">Presets</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody">
+      <button class="btn pri wide" id="b-preset-new" data-i18n="pre.new">Naya Preset Save karo</button>
+      <div class="row2 histbar"><button class="btn sm" data-hist="undo" data-i18n="hist.undo">Undo</button><button class="btn sm" data-hist="redo" data-i18n="hist.redo">Redo</button></div>
+      <input type="search" id="preset-search" data-i18n-ph="pre.search" placeholder="Preset dhundo..." autocomplete="off">
+      <div id="preset-list"></div>
+      <h3 data-i18n="pre.import">Import</h3>
+      <p class="hint" data-i18n="pre.importhint"></p>
+      <textarea id="import-box" rows="2" placeholder="DD1:..."></textarea>
+      <button class="btn wide" id="b-import" data-i18n="pre.importbtn">Import karo</button>
+      <button class="btn wide" id="b-comm" aria-expanded="false" data-i18n="com.btn">Community presets (online)</button>
+      <div id="com-box" hidden>
+        <h3 data-i18n="com.title">Community presets</h3>
+        <div class="row2"><input type="search" id="com-search" data-i18n-ph="com.search.ph" placeholder="Naam se dhundo..." autocomplete="off"><button class="btn sm" id="b-com-go" data-i18n="com.go">Dhundo</button></div>
+        <p class="hint" id="com-msg" role="status" aria-live="polite"></p>
+        <div id="com-list"></div>
+        <div id="com-prev" hidden></div>
+        <h3 data-i18n="com.pub.title">Share your preset</h3>
+        <p class="hint" data-i18n="com.pub.hint"></p>
+        <input type="text" id="com-pname" maxlength="40" data-i18n-ph="com.pname.ph" placeholder="Preset ka naam">
+        <input type="text" id="com-pauthor" maxlength="30" data-i18n-ph="com.pauthor.ph" placeholder="Aapka naam (khali ho to Anonymous)">
+        <button class="btn wide" id="b-com-pub" data-i18n="com.publish">Publish karo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- EQUALIZER -->
+  <section class="sheet page" id="sheet-eq" role="dialog" data-i18n-aria="eq.title" aria-label="Equalizer">
+    <div class="shead"><h2 data-i18n="eq.title">Equalizer</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody">
+      <div class="eqbox">
+        <div class="eqhead"><b data-i18n="eq.band">5 BAND EQ</b><span class="eqled" id="eq-led" aria-hidden="true"></span></div>
+        <div class="eqbands" id="eq-bands"></div>
+      </div>
+      <div class="eqpre" id="eq-pre" role="group" data-i18n-aria="eq.presets" aria-label="Presets">
+        <button class="eqp" type="button" data-eqp="naat" data-i18n="eq.p.naat">NAAT VOICE</button>
+        <button class="eqp" type="button" data-eqp="flat" data-i18n="eq.p.flat">FLAT</button>
+        <button class="eqp" type="button" data-eqp="bass" data-i18n="eq.p.bass">BASS BOOST</button>
+        <button class="eqp" type="button" data-eqp="clear" data-i18n="eq.p.clear">CLEAR VOCAL</button>
+      </div>
+      <h3 class="cap" data-i18n="eq.where">KAHAN LAGANA HAI</h3>
+      <div class="setbox">
+        <div class="setrow"><span data-i18n="tb.live">Live Mic</span><button class="swt" id="eq-live" type="button" role="switch" aria-checked="true" data-i18n-aria="tb.live" aria-label="Live Mic"><i></i></button></div>
+        <div class="setrow"><span data-i18n="tb.file">File Echo</span><button class="swt" id="eq-file" type="button" role="switch" aria-checked="true" data-i18n-aria="tb.file" aria-label="File Echo"><i></i></button></div>
+      </div>
+      <p class="hint" data-i18n="eq.hint"></p>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section class="sheet" id="sheet-themes" role="dialog" data-i18n-aria="theme.title" aria-label="Theme">
+    <div class="shead"><h2 data-i18n="theme.title">Theme chuno</h2><button class="x" data-close data-i18n-aria="common.close" aria-label="Band karo">&times;</button></div>
+    <div class="sbody"><h3 class="first" data-i18n="mode.title">Roop</h3><div class="modegrp" role="group" data-i18n-aria="mode.title" aria-label="Light / Dark"><button class="abtn" type="button" data-mode="light" data-i18n="mode.light">Light</button><button class="abtn" type="button" data-mode="dark" data-i18n="mode.dark">Dark</button></div><p class="hint" data-i18n="mode.hint"></p><div class="row2 histbar"><button class="btn sm" data-hist="undo" data-i18n="hist.undo">Undo</button><button class="btn sm" data-hist="redo" data-i18n="hist.redo">Redo</button></div><div id="theme-grid"></div></div>
+  </section>
+
+  <!-- NAAM / CONFIRM dialog -->
+  <div id="dlg" hidden>
+    <div class="dbox">
+      <h3 id="dlg-title"></h3>
+      <input type="text" id="dlg-input" maxlength="40" autocomplete="off">
+      <div class="drow"><button class="btn" id="dlg-no" data-i18n="dlg.cancel">Cancel</button><button class="btn pri" id="dlg-ok">OK</button></div>
+    </div>
+  </div>
+
+  <!-- GUIDE -->
+  <section id="guide" role="dialog" aria-modal="true" data-i18n-aria="guide.aria" aria-label="Guide" hidden>
+    <div id="g-hero"><button id="g-skip" class="g-skip" type="button" data-i18n="guide.skip">Skip</button></div>
+    <div id="g-view"><div id="g-track">
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg></div><h2 data-i18n="g1.t"></h2><div class="gb" data-i18n-html="g1.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M3 10h2v4H3zM7 7h2v10H7zM11 4h2v16h-2zM15 8h2v8h-2zM19 11h2v2h-2z"/></svg></div><h2 data-i18n="g2.t"></h2><div class="gb" data-i18n-html="g2.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M4 5h2v2H4zM8 5h12v2H8zM4 11h2v2H4zM8 11h12v2H8zM4 17h2v2H4zM8 17h12v2H8z"/></svg></div><h2 data-i18n="g3.t"></h2><div class="gb" data-i18n-html="g3.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M9 21h6v-1H9zm3-19a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></div><h2 data-i18n="g4.t"></h2><div class="gb" data-i18n-html="g4.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4V6H4v3H2V5a1 1 0 0 1 1-1h14zm-10 22l-4-4 4-4v3h13v-3h2v4a1 1 0 0 1-1 1H7z"/></svg></div><h2 data-i18n="g6.t"></h2><div class="gb" data-i18n-html="g6.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M12 4a9 9 0 0 0-9 9h2a7 7 0 0 1 14 0h2a9 9 0 0 0-9-9zm0 5l4 6-2 1-4-5zm-1 8h2v3h-2z"/></svg></div><h2 data-i18n="g7.t"></h2><div class="gb" data-i18n-html="g7.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm-1 14l-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg></div><h2 data-i18n="g8.t"></h2><div class="gb" data-i18n-html="g8.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><path d="M4 6h10v2H4zm0 5h6v2H4zm0 5h10v2H4zM17 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm0 8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></div><h2 data-i18n="g9.t"></h2><div class="gb" data-i18n-html="g9.b"></div></article>
+      <article class="gs"><div class="gic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.25" fill="currentColor"/></svg></div><h2 data-i18n="g5.t"></h2><div class="gb" data-i18n-html="g5.b"></div>
+        </article>
+    </div></div>
+    <div id="g-dots" role="group"></div>
+    <div id="g-nav"><button class="btn" id="g-back" type="button" data-i18n="guide.back">Back</button><button class="btn pri" id="g-next" type="button" data-i18n="guide.next">Next</button></div>
+  </section>
+
+  <section id="lk" role="dialog" aria-modal="true" data-i18n-aria="lk.aria" aria-label="Account" hidden>
+    <div id="lk-top">
+      <div id="lk-langs" role="group" data-i18n-aria="lang.title" aria-label="Language"></div>
+      <button id="lk-out" class="g-skip" type="button" data-i18n="lk.logout" hidden>Logout</button>
+      <button id="lk-x" class="g-skip" type="button" data-i18n="lk.trial.close" hidden>Baad me</button>
+    </div>
+    <div id="lk-body">
+      <p id="lk-trial" class="lk-trial" role="status" hidden></p>
+      <!-- 1) pehli baar: account banao -->
+      <form id="lk-v-account" class="lk-v" novalidate autocomplete="off" hidden>
+        <h2 data-i18n="lk.acc.title">Account</h2>
+        <p class="lk-sub" data-i18n="lk.acc.sub"></p>
+        <label class="lk-f"><span data-i18n="lk.phone">Phone number</span><input id="lk-a-ph" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="off"><em class="lk-err" id="lk-e-a-ph" role="alert" hidden></em></label>
+        <label class="lk-f"><span data-i18n="lk.user">Username</span><input id="lk-a-user" type="text" dir="ltr" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"><small data-i18n="lk.user.hint"></small><em class="lk-err" id="lk-e-a-user" role="alert" hidden></em></label>
+        <label class="lk-f"><span data-i18n="lk.pass">Password</span><span class="lk-pw"><input id="lk-a-pw" type="password" dir="ltr" maxlength="64" autocomplete="off"><button class="lk-eye" type="button" data-eye="lk-a-pw" aria-pressed="false" data-i18n-aria="lk.show" aria-label="Show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span><em class="lk-err" id="lk-e-a-pw" role="alert" hidden></em></label>
+        <label class="lk-f"><span data-i18n="lk.pass2">Confirm password</span><span class="lk-pw"><input id="lk-a-pw2" type="password" dir="ltr" maxlength="64" autocomplete="off"><button class="lk-eye" type="button" data-eye="lk-a-pw2" aria-pressed="false" data-i18n-aria="lk.show" aria-label="Show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span><em class="lk-err" id="lk-e-a-pw2" role="alert" hidden></em></label>
+        <label class="lk-chk"><input id="lk-a-stay" type="checkbox" checked><span data-i18n="lk.stay">Keep me logged in</span></label>
+        <p class="lk-small" id="lk-att-a"></p>
+        <em class="lk-err lk-gerr" id="lk-e-a" role="alert" hidden></em>
+        <button class="btn pri wide" id="lk-a-go" type="submit" data-i18n="lk.acc.btn">Account banao</button>
+      </form>
+
+      <!-- 2) baad ke launch: login -->
+      <form id="lk-v-login" class="lk-v" novalidate autocomplete="off" hidden>
+        <h2 data-i18n="lk.login.title">Login</h2>
+        <p class="lk-sub" data-i18n="lk.login.sub"></p>
+        <label class="lk-f"><span data-i18n="lk.user">Username</span><input id="lk-l-user" type="text" dir="ltr" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></label>
+        <label class="lk-f"><span data-i18n="lk.pass">Password</span><span class="lk-pw"><input id="lk-l-pw" type="password" dir="ltr" maxlength="64" autocomplete="off"><button class="lk-eye" type="button" data-eye="lk-l-pw" aria-pressed="false" data-i18n-aria="lk.show" aria-label="Show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></label>
+        <label class="lk-chk"><input id="lk-l-stay" type="checkbox" checked><span data-i18n="lk.stay">Keep me logged in</span></label>
+        <p class="lk-small" id="lk-att-l"></p>
+        <em class="lk-err lk-gerr" id="lk-e-l" role="alert" hidden></em>
+        <button class="btn pri wide" id="lk-l-go" type="submit" data-i18n="lk.login.btn">Login</button>
+        <button class="lk-link" id="lk-forgot" type="button" data-i18n="lk.forgot">Forgot password?</button>
+      </form>
+
+      <!-- 2b) password bhool gaye -->
+      <form id="lk-v-forgot" class="lk-v" novalidate autocomplete="off" hidden>
+        <h2 data-i18n="lk.forgot.title">New password</h2>
+        <p class="lk-sub" data-i18n="lk.forgot.hint"></p>
+        <label class="lk-f"><span data-i18n="lk.phone">Phone number</span><input id="lk-f-ph" type="tel" inputmode="tel" dir="ltr" maxlength="20" autocomplete="off"></label>
+        <label class="lk-f"><span data-i18n="lk.pass">Password</span><span class="lk-pw"><input id="lk-f-pw" type="password" dir="ltr" maxlength="64" autocomplete="off"><button class="lk-eye" type="button" data-eye="lk-f-pw" aria-pressed="false" data-i18n-aria="lk.show" aria-label="Show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></label>
+        <label class="lk-f"><span data-i18n="lk.pass2">Confirm password</span><span class="lk-pw"><input id="lk-f-pw2" type="password" dir="ltr" maxlength="64" autocomplete="off"><button class="lk-eye" type="button" data-eye="lk-f-pw2" aria-pressed="false" data-i18n-aria="lk.show" aria-label="Show"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path class="slash" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></span></label>
+        <p class="lk-small" id="lk-att-f"></p>
+        <em class="lk-err lk-gerr" id="lk-e-f" role="alert" hidden></em>
+        <button class="btn pri wide" id="lk-f-go" type="submit" data-i18n="lk.forgot.btn">Change password</button>
+        <button class="lk-link" id="lk-f-back" type="button" data-i18n="lk.back">Back</button>
+      </form>
+
+      <!-- 3) login ke baad, activate nahi: LOCK screen + poori guide -->
+      <div id="lk-v-lock" class="lk-v" hidden>
+        <h2 id="lk-title"></h2>
+        <p class="lk-sub" data-i18n="lk.lock.sub"></p>
+        <ol id="lk-steps">
+          <li id="lk-s1"></li><li id="lk-s2" data-i18n="lk.s2"></li><li id="lk-s3" data-i18n="lk.s3"></li><li id="lk-s4" data-i18n="lk.s4"></li><li id="lk-s5" data-i18n="lk.s5"></li>
+        </ol>
+        <p class="lk-note" data-i18n="lk.note"></p>
+        <div class="lk-qrbox"><img id="lk-qr" width="720" height="1213" alt="Payment QR" data-i18n-aria="lk.qr.alt"></div>
+        <button class="btn wide" id="lk-qrdl" type="button" data-i18n="lk.qr.dl">QR download</button>
+        <button class="btn pri wide" id="lk-wa" type="button" data-i18n="lk.wa">WhatsApp pe bhejo</button>
+        <div class="lk-devrow"><span class="lk-devl" data-i18n="lk.dev">Device ID</span><b id="lk-dev" dir="ltr"></b><button class="pf-b" id="lk-dev-copy" type="button" data-i18n="lk.copy">Copy</button></div>
+        <label class="lk-f"><span data-i18n="lk.code.l">Activation code</span><textarea id="lk-code" rows="4" dir="ltr" spellcheck="false" autocapitalize="characters" autocorrect="off" autocomplete="off" data-i18n-ph="lk.code.ph"></textarea></label>
+        <em class="lk-err lk-gerr" id="lk-e-c" role="alert" hidden></em>
+        <button class="btn pri wide" id="lk-act" type="button" data-i18n="lk.activate">Activate</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pw" role="dialog" aria-modal="true" data-i18n-aria="pw.aria" aria-label="Plans" hidden>
+    <div id="pw-hero"><button id="pw-close" class="g-skip" type="button" data-i18n="pw.close">Band karo</button></div>
+    <div id="pw-body">
+      <div class="gic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5zm-1 14l-4-4 1.4-1.4L11 13.2l4.6-4.6L17 10z"/></svg></div>
+      <h2 id="pw-title" data-i18n="pw.title">Plans</h2>
+      <p id="pw-sub" class="pw-sub"></p>
+      <div id="pw-plans">
+        <button class="pw-plan" type="button" data-plan="monthly"><span class="pw-pt"><b class="pw-pn" data-i18n="pw.monthly">Monthly</b><span class="pw-pd" data-i18n="pw.monthly.d"></span></span><b class="pw-pp"></b></button>
+        <button class="pw-plan best" type="button" data-plan="yearly"><i class="pw-badge" data-i18n="pw.best">Best</i><span class="pw-pt"><b class="pw-pn" data-i18n="pw.yearly">Yearly</b><span class="pw-pd" data-i18n="pw.yearly.d"></span></span><b class="pw-pp"></b></button>
+        <button class="pw-plan" type="button" data-plan="lifetime"><span class="pw-pt"><b class="pw-pn" data-i18n="pw.lifetime">Lifetime</b><span class="pw-pd" data-i18n="pw.lifetime.d"></span></span><b class="pw-pp"></b></button>
+      </div>
+      <p id="pw-msg" class="pw-msg" role="status" aria-live="polite" hidden></p>
+      <button class="btn wide" id="pw-restore" type="button" data-i18n="pw.restore">Purchase wapas lao</button>
+      <p class="pw-legal" data-i18n="pw.legal"></p>
+    </div>
+  </section>
+
+  <div id="lockov" hidden>
+    <div class="lockbanner"><b data-i18n="lock.locked">Locked</b><span data-i18n="lock.hold">Kholne ke liye dabaye rakho</span></div>
+    <button class="lockbtn on" id="b-unlock" type="button" data-i18n-aria="lock.hold" aria-label="Unlock"><svg class="lring" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20"/></svg><svg class="licon" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM10 7a2 2 0 0 1 4 0v2h-4z"/></svg><span data-i18n="lock.btn">Lock</span></button>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="js/wav.js"></script>
+<script src="js/lame.min.js"></script>
+<script src="js/mp3.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/native.js"></script>
+<script src="js/media.js"></script>
+<script src="js/config.js"></script>
+<script src="js/license.js"></script>
+<script src="js/paywall.js"></script>
+<script src="js/ed25519.js"></script>
+<script src="js/lock.js"></script>
+<script src="js/lock-config.js"></script>
+<script src="js/lockui.js"></script>
+<script src="js/community.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

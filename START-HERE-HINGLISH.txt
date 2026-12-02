@@ -1,0 +1,28 @@
+DIGITAL DELAY — ANDROID APK BUILD (GitHub Cloud)
+
+IMPORTANT
+- This package contains the app's web interface/audio code and a Capacitor Android wrapper.
+- GitHub Actions creates the Android project and builds a DEBUG APK in the cloud.
+- Android SDK / Android Studio is NOT required on your phone.
+- This first wrapper uses the Web Audio + browser media path. Custom native modules from any previous APK (for example DDLive, DDMedia, DDLicense, DDLock) are NOT included here, so native-only features such as hardware/decoder-specific processing, native purchase/licensing, or native activation may not work until those original Android plugin sources are added.
+- Microphone permission is added to the Android manifest. Real-device audio latency and mic behavior still need testing.
+
+MOBILE STEPS (Termux)
+1) Extract this ZIP in Termux, then enter the extracted folder. Example:
+   cd ~/storage/downloads/DIGITAL_DELAY_ANDROID_CLOUD
+2) Create a NEW empty GitHub repository in your browser (do not add README/license).
+3) Create a GitHub Personal Access Token with repository Contents read/write permission.
+4) In Termux run these commands one by one:
+   git init
+   git add .
+   git commit -m "Prepare Digital Delay Android build"
+   git branch -M main
+   git remote add origin https://github.com/ YOUR-USERNAME / YOUR-REPOSITORY.git
+   git push -u origin main
+   (Remove spaces around YOUR-USERNAME / YOUR-REPOSITORY; GitHub asks for username and token when pushing.)
+5) On GitHub repository open Actions → Build Android APK → Run workflow.
+6) When it finishes, open the workflow run → Artifacts → Digital-Delay-Android-APK.zip.
+7) Extract the artifact ZIP; install app-debug.apk. Android may ask to allow installs from that browser/file manager.
+
+If Git asks for a password, use your GitHub token, NOT your GitHub account password.
+Never share your token in chat or screenshots.

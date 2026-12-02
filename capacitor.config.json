@@ -1,0 +1,6 @@
+{
+  "appId": "com.digitaldelay.studio",
+  "appName": "Digital Delay",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
