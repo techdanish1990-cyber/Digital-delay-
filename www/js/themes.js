@@ -72,9 +72,24 @@
       ink: '#ffffff', title: '#fff1c6', sub: '#e9d9a2', ig: '#cfe8d8', tsh: '0 1px 0 rgba(0,40,20,.7)',
       t: ['#16583f', '#0a3326', '#ffe9b0'], lit: '#ffd55a', padline: '#0a3a2a', pad: ['#1f2a25', '#121a16', '#0a0f0c'], emb: '#26322c',
       btnBg: '#cfe6d9', btnInk: '#0d2f22', sheetBg: '#eaf4ee', sheetInk: '#0d2f22', accent: '#0e7a53'
+    }),
+    make("studio-gold", "Studio Gold", {
+      dark: 1,
+      b: ["#292929", "#1c1c1c", "#101010"],
+      bhi: "rgba(255,255,255,.10)", bsh: "rgba(0,0,0,.65)", bout: "#080808",
+      shine: "rgba(255,255,255,.09)",
+      cap: ["#fff0bd", "#e7ca82", "#c9a75b", "#a7833c", "#755a2a"],
+      ink: "#eee9dc", title: "#f2dfb0", sub: "#d4c49f", ig: "#b9ad91",
+      tsh: "0 1px 0 rgba(0,0,0,.7)",
+      t: ["#49443a", "#24221e", "#f0dfb8"],
+      lit: "#e3c477", read: "#e5c77b", ptr: "#080808",
+      padline: "#5a4a2c", pad: ["#292929", "#191919", "#0c0c0c"],
+      emb: "#292929", bar: ["#303030", "#191919"],
+      btnBg: "#33302a", btnInk: "#f2ead7",
+      sheetBg: "#202020", sheetInk: "#eee9dc", accent: "#d8b66b"
     })
   ];
-  var CATS = ['classic'];
+  var CATS = ["classic"];
 
   function get(id) { for (var i = 0; i < THEMES.length; i++) if (THEMES[i].id === id) return THEMES[i]; return THEMES[0]; }
   function apply(id, el) {
