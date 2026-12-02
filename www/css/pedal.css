@@ -265,3 +265,147 @@ html[data-nl] .seg button{letter-spacing:0;font-size:calc(var(--k)*12.5)}
 /* v2.8: Save format choice (recording result) */
 .fmtrow { display: flex; align-items: center; gap: 8px; margin: 8px 0; flex-wrap: wrap; }
 .fmtrow select { padding: 6px 8px; border-radius: 8px; }
+
+/* ===== NEON VIOLET FUTURISTIC REDESIGN ===== */
+#app{
+  background:radial-gradient(ellipse 100% 55% at 50% 15%,#21103e 0%,#090817 58%,#030309 100%)!important
+}
+html,body{background:#030309!important}
+#pedal{background:transparent}
+#unit{
+  background:linear-gradient(145deg,#171426 0%,#0b0b18 48%,#080812 100%)!important;
+  border:1px solid rgba(151,91,255,.48);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 0 18px rgba(132,55,255,.17),0 12px 30px #000!important
+}
+#panel{
+  background:radial-gradient(ellipse at 50% 0%,#252044 0%,#111020 48%,#080912 100%)!important;
+  border:1px solid rgba(157,104,255,.55);
+  box-shadow:inset 0 0 22px rgba(114,65,255,.13),0 0 13px rgba(139,75,255,.2)!important
+}
+#panel::before{
+  background:linear-gradient(120deg,rgba(183,139,255,.12),transparent 42%,rgba(0,225,255,.06))!important
+}
+#cream{background:transparent!important}
+#kb-elevel,#kb-elevel2{left:16%}
+#kb-fback,#kb-fback2{left:42%}
+#kb-dtime,#kb-dtime2{left:68%}
+.klabel{
+  color:#c9aaff!important;
+  font-size:calc(var(--k)*15)!important;
+  letter-spacing:calc(var(--k)*.8)!important;
+  text-shadow:0 0 8px rgba(165,100,255,.55)
+}
+.kval{
+  color:#65eaff!important;
+  text-shadow:0 0 8px rgba(0,220,255,.5)
+}
+.kval::before,.kval::after{background:#a77bff!important;box-shadow:0 0 6px #9c5bff!important;opacity:1}
+.knob .skirt{
+  background:radial-gradient(circle at 50% 35%,#aeb8c9 0%,#566078 45%,#171b2c 76%,#05060c 100%)!important;
+  box-shadow:0 0 0 2px #9b68ff,0 0 12px rgba(157,91,255,.7),inset 0 2px 3px #fff8,0 6px 8px #000!important
+}
+.knob .capb{
+  background:radial-gradient(circle at 35% 25%,#f0f4ff 0%,#aebbd0 23%,#65718b 52%,#252b43 82%,#111421 100%)!important;
+  box-shadow:inset 0 2px 4px #fff9,inset 0 -4px 6px #080a18,0 0 0 1px #b9a1ff,0 0 12px rgba(112,76,255,.65)!important
+}
+.knob .ptr{
+  background:linear-gradient(#eaffff,#00eaff)!important;
+  box-shadow:0 0 5px #00eaff,0 0 10px #00bfff!important
+}
+#modewrap .knob .skirt,#modewrap2 .knob .skirt{
+  box-shadow:0 0 0 2px #00dfff,0 0 13px #00cfff,inset 0 2px 3px #fff8!important
+}
+#modering .mg,#modering2 .mg{color:#9275c8}
+#modering .mg.sel,#modering2 .mg.sel{color:#00eaff}
+.ml{color:#b69be9!important;text-shadow:0 0 7px #814dff}
+.ml.sel{color:#00efff!important;text-shadow:0 0 9px #00cfff}
+#led{background:radial-gradient(circle at 40% 35%,#d7b5ff,#9b35ff 45%,#31005f)!important;box-shadow:0 0 10px #a34dff!important}
+#led.on{box-shadow:0 0 15px #c16bff!important}
+.mlab{color:#9c91c4!important}
+.mbar{background:#29213e!important}
+.mbar i{background:linear-gradient(90deg,#8d35ff,#c14dff 55%,#00eaff)!important;box-shadow:0 0 7px #8c4dff}
+.mclip.on{background:#00eaff!important;box-shadow:0 0 8px #00eaff!important}
+#ledtxt{color:#e2d5ff!important;text-shadow:0 0 8px #9b5cff}
+#notes{color:#b9a6df!important}
+.dtag{color:#00eaff!important;text-shadow:0 0 8px #00dfff}
+.dtap{
+  background:linear-gradient(135deg,#722cff,#00aeca)!important;
+  color:#fff!important;box-shadow:0 0 10px #804bff!important
+}
+#ctl{gap:calc(var(--k)*12)}
+.cbtn{color:#eeeaff!important}
+.clab b{color:#e8e0ff!important;text-shadow:0 0 8px rgba(153,91,255,.28)!important}
+.clab em{color:#9d9ab8!important}
+.ctile{
+  background:linear-gradient(145deg,#29213e,#111525)!important;
+  color:#bca0ff!important;
+  border:1px solid rgba(160,112,255,.5);
+  box-shadow:inset 0 1px 2px #fff2,0 0 9px rgba(125,63,255,.22)!important
+}
+.cbtn.on .ctile{
+  color:#00efff!important;
+  border-color:#00dfff;
+  box-shadow:0 0 12px rgba(0,220,255,.55),inset 0 0 8px #00dfff22!important
+}
+.cbtn.on .ctile::after{background:#00eaff!important;box-shadow:0 0 9px #00eaff!important}
+.seg{
+  background:#111323!important;
+  border:1px solid #7650b8;
+  box-shadow:inset 0 2px 5px #000!important
+}
+.seg button{color:#aaa2c6!important}
+.seg button[aria-checked=true]{color:#fff!important;text-shadow:0 0 8px #fff}
+.segth{
+  background:linear-gradient(110deg,#792cff,#a044ff 55%,#00bcd4)!important;
+  box-shadow:0 0 12px #874cff,inset 0 1px 0 #fff6!important
+}
+#title{
+  background:linear-gradient(90deg,#a66bff,#e1caff 45%,#00eaff)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  -webkit-text-fill-color:transparent!important;
+  -webkit-text-stroke:0!important;
+  text-shadow:0 0 15px rgba(143,70,255,.35)!important
+}
+#dev{color:#a89bc8!important}
+#max{color:#00eaff!important;-webkit-text-stroke:0!important;text-shadow:0 0 10px #00cfff!important}
+.rbtn{
+  background:linear-gradient(135deg,#30204d,#111525)!important;
+  color:#d6c3ff!important;
+  box-shadow:0 0 8px #824bff44,inset 0 1px 0 #fff3!important
+}
+#foot{
+  background:radial-gradient(ellipse at 50% 15%,#30234c,#11101f 65%,#080811)!important;
+  color:#d7c4ff!important;
+  box-shadow:0 0 0 2px #8a53dd,0 0 15px #854cff66,inset 0 0 20px #000!important
+}
+.ft-logo{color:#c2a3ff!important;text-shadow:0 0 15px #8b4cff,0 3px 5px #000!important}
+.ft-logo small{color:#00dfff!important;text-shadow:0 0 8px #00cfff!important}
+.ft-pill{background:linear-gradient(135deg,#251b3b,#090d19)!important;color:#c8b5ef!important;border:1px solid #6946a5}
+.ft-led{background:#7441bb!important}
+#foot.on .ft-led{background:#00eaff!important;box-shadow:0 0 12px #00eaff!important}
+#toolbar .tb{
+  background:linear-gradient(145deg,#211936,#0b0d19)!important;
+  color:#aaa0c9!important;
+  border:1px solid #40305e;
+  box-shadow:inset 0 1px 0 #fff2,0 3px 8px #000!important
+}
+#toolbar .tb.act{
+  color:#fff!important;
+  border-color:#9b5bff!important;
+  box-shadow:0 0 12px #8b48ff88,inset 0 0 10px #814bff33!important
+}
+#toolbar .tb.act svg{stroke:#00eaff!important}
+#footer{color:#a99bc8!important}
+.gpill{
+  background:linear-gradient(135deg,#211936,#0c1020)!important;
+  color:#c4b2ed!important;
+  border:1px solid #49346d;
+  box-shadow:0 0 8px #7542cc33!important
+}
+#bypsw{background:linear-gradient(90deg,#080812,#574080,#151323)!important}
+@media(max-width:360px){
+  #kb-elevel,#kb-elevel2{left:15%}
+  #kb-fback,#kb-fback2{left:41%}
+  #kb-dtime,#kb-dtime2{left:67%}
+}
