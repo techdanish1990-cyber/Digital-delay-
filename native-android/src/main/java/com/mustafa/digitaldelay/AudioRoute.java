@@ -103,9 +103,9 @@ public final class AudioRoute {
     }
 
     public static RouteDecision.Result resolve(Context context, int i, int i2, boolean z) {
-        int i3;
-        int i4;
-        AudioManager audioManager;
+        int i3 = i;
+        int i4 = i2;
+        AudioManager audioManager = null;
         try {
             audioManager = (AudioManager) context.getSystemService("audio");
         } catch (Throwable unused) {
