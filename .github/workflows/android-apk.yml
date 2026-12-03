@@ -1,38 +1,75 @@
 name: Build Android APK
+
 on:
   workflow_dispatch:
   push:
     branches: [ main ]
+
 permissions:
   contents: read
   actions: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 22
+
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
+
       - name: Install dependencies
         run: npm install
+
       - name: Generate Android project
         run: npx cap add android
-      - name: Configure microphone permission
+
+      - name: Integrate original native engine
         run: |
+          mkdir -p android/app/src/main/java/com/mustafa/digitaldelay
+          mkdir -p android/app/src/main/jniLibs
+          cp -R native-android/src/main/java/com/mustafa/digitaldelay/. android/app/src/main/java/com/mustafa/digitaldelay/
+          cp -R native-android/src/main/jniLibs/. android/app/src/main/jniLibs/
+
+          MAIN=$(find android/app/src/main/java -name MainActivity.java | head -1)
+          test -n "$MAIN"
+          sed -i '/^package .*;/a import android.os.Bundle;\nimport com.mustafa.digitaldelay.DDLivePlugin;' "$MAIN"
+          node - "$MAIN" <<'NODE'
+          const fs = require('fs');
+          const f = process.argv[2];
+          let s = fs.readFileSync(f, 'utf8');
+          if (!s.includes('registerPlugin(DDLivePlugin.class)')) {
+            s = s.replace(/public class MainActivity extends BridgeActivity\s*\{/, `public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(DDLivePlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+            `);
+          }
+          fs.writeFileSync(f, s);
+          NODE
+
           MANIFEST=android/app/src/main/AndroidManifest.xml
-          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <application#' "$MANIFEST"
+          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO" />\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />\n    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <uses-permission android:name="android.permission.WAKE_LOCK" />\n    <application#' "$MANIFEST"
+
+          sed -i 's#</application>#<service android:name="com.mustafa.digitaldelay.DDLiveService" android:exported="false" android:foregroundServiceType="microphone" />\n    </application>#' "$MANIFEST"
+
       - name: Sync web assets
         run: npx cap sync android
+
       - name: Build debug APK
         run: cd android && ./gradlew assembleDebug
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
