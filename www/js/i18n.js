@@ -628,6 +628,22 @@
     'lk.d.e.wait': [`Bahut galat codes. {sec} second baad dobara try karo.`, `Too many wrong codes. Try again in {sec} seconds.`, `बहुत ज़्यादा गलत कोड। {sec} सेकंड बाद फिर कोशिश करें।`, `بہت زیادہ غلط کوڈ۔ {sec} سیکنڈ بعد دوبارہ کوشش کریں۔`, `অনেকগুলো ভুল কোড। {sec} সেকেন্ড পরে আবার চেষ্টা করুন।`],
     'lk.d.e.act': [`Ye activation code lagta hai. Isko neeche "Activation code" box me dalo, yahan nahi.`, `This looks like an activation code. Put it in the "Activation code" box below, not here.`, `ये एक्टिवेशन कोड लगता है। इसे नीचे "Activation code" बॉक्स में डालें, यहाँ नहीं।`, `یہ ایکٹیویشن کوڈ لگتا ہے۔ اسے نیچے "Activation code" باکس میں ڈالیں، یہاں نہیں۔`, `এটা অ্যাক্টিভেশন কোড মনে হচ্ছে। এটা নিচের "Activation code" বক্সে দিন, এখানে নয়।`],
     'lk.e.code.disc': [`Ye discount code hai. Isko upar "Discount code" box me dalo, yahan nahi.`, `This is a discount code. Put it in the "Discount code" box above, not here.`, `ये डिस्काउंट कोड है। इसे ऊपर "Discount code" बॉक्स में डालें, यहाँ नहीं।`, `یہ ڈسکاؤنٹ کوڈ ہے۔ اسے اوپر "Discount code" باکس میں ڈالیں، یہاں نہیں۔`, `এটা ডিসকাউন্ট কোড। এটা উপরের "Discount code" বক্সে দিন, এখানে নয়।`],
+    'rep.on': [`On`, `On`, `चालू`, `آن`, `চালু`],
+    'rep.off': [`Off`, `Off`, `बंद`, `بند`, `বন্ধ`],
+    'pr.title': [`Problem report`, `Problem report`, `समस्या रिपोर्ट`, `مسئلے کی رپورٹ`, `সমস্যার রিপোর্ট`],
+    'pr.btn': [`Problem report copy karo`, `Copy problem report`, `समस्या रिपोर्ट कॉपी करें`, `مسئلے کی رپورٹ کاپی کریں`, `সমস্যার রিপোর্ট কপি করুন`],
+    'pr.btn2': [`COPY`, `COPY`, `कॉपी`, `کاپی`, `কপি`],
+    'pr.hint': [`Is se technical report clipboard me copy hoti hai. Ye report kahin bheji nahi jati.`, `Copies a technical report to your clipboard. It is not sent anywhere.`, `इससे तकनीकी रिपोर्ट क्लिपबोर्ड में कॉपी होती है। यह रिपोर्ट कहीं भेजी नहीं जाती।`, `اس سے تکنیکی رپورٹ کلپ بورڈ میں کاپی ہوتی ہے۔ یہ رپورٹ کہیں نہیں بھیجی جاتی۔`, `এতে একটি প্রযুক্তিগত রিপোর্ট ক্লিপবোর্ডে কপি হয়। এটি কোথাও পাঠানো হয় না।`],
+    'pr.empty': [`Report abhi tayyar nahi hai.`, `The report is not available yet.`, `रिपोर्ट अभी उपलब्ध नहीं है।`, `رپورٹ ابھی دستیاب نہیں ہے۔`, `রিপোর্ট এখনো পাওয়া যায়নি।`],
+    'pr.copied': [`Report copy ho gayi.`, `Report copied.`, `रिपोर्ट कॉपी हो गई।`, `رپورٹ کاپی ہو گئی۔`, `রিপোর্ট কপি হয়েছে।`],
+    'pr.fail': [`Report copy nahi ho saki.`, `Could not copy the report.`, `रिपोर्ट कॉपी नहीं हो सकी।`, `رپورٹ کاپی نہیں ہو سکی۔`, `রিপোর্ট কপি করা যায়নি।`],
+    'aud.title': [`Audio settings`, `Audio settings`, `ऑडियो सेटिंग्स`, `آڈیو سیٹنگز`, `অডিও সেটিংস`],
+    'aud.auto': [`Auto`, `Auto`, `ऑटो`, `آٹو`, `অটো`],
+    'aud.low': [`Low-latency (native)`, `Low-latency (native)`, `कम देरी (नेटिव)`, `کم تاخیر (نیٹو)`, `কম বিলম্ব (নেটিভ)`],
+    'aud.compat': [`Compatible (old engine)`, `Compatible (old engine)`, `कम्पैटिबल (पुराना इंजन)`, `مطابقت والا (پرانا انجن)`, `সামঞ্জস্যপূর্ণ (পুরোনো ইঞ্জিন)`],
+    'aud.hint': [`<ul><li><b>Auto</b>: phone ke hisaab se engine chunta hai.</li><li><b>Low-latency</b>: naya native engine, kam delay.</li><li><b>Compatible</b>: purana engine; dikkat ho to ise chuno.</li></ul>`, `<ul><li><b>Auto</b>: chooses the engine for your phone.</li><li><b>Low-latency</b>: the newer native engine with less delay.</li><li><b>Compatible</b>: the older engine; choose it if you have problems.</li></ul>`, `<ul><li><b>ऑटो</b>: आपके फ़ोन के अनुसार इंजन चुनता है।</li><li><b>कम देरी</b>: नया नेटिव इंजन, कम विलंब।</li><li><b>कम्पैटिबल</b>: पुराना इंजन; दिक्कत हो तो इसे चुनें।</li></ul>`, `<ul><li><b>آٹو</b>: آپ کے فون کے مطابق انجن چنتا ہے۔</li><li><b>کم تاخیر</b>: نیا نیٹو انجن۔</li><li><b>مطابقت والا</b>: پرانا انجن؛ مسئلہ ہو تو اسے چنیں۔</li></ul>`, `<ul><li><b>অটো</b>: ফোন অনুযায়ী ইঞ্জিন বেছে নেয়।</li><li><b>কম বিলম্ব</b>: নতুন নেটিভ ইঞ্জিন।</li><li><b>সামঞ্জস্যপূর্ণ</b>: পুরোনো ইঞ্জিন; সমস্যা হলে এটি বাছুন।</li></ul>`],
+    'aud.nonative': [`Native engine is phone par available nahi hai.`, `The native engine is not available on this phone.`, `इस फ़ोन पर नेटिव इंजन उपलब्ध नहीं है।`, `اس فون پر نیٹو انجن دستیاب نہیں ہے۔`, `এই ফোনে নেটিভ ইঞ্জিন পাওয়া যাচ্ছে না।`],
+    'aud.set': [`Audio mode: {m}`, `Audio mode: {m}`, `ऑडियो मोड: {m}`, `آڈیو موڈ: {m}`, `অডিও মোড: {m}`],
   };
 
   var DICTS = {};
