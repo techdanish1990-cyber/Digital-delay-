@@ -133,22 +133,19 @@ public class DDLivePlugin extends Plugin {
             @Override // java.lang.Runnable
             public void run() {
                 boolean zRouteBluetoothMic;
-                String strStart;
+                String strStart = "err|9";
                 boolean z = false;
                 try {
                     AudioRoute.clearCommRoute(DDLivePlugin.this.ctx());
                     zRouteBluetoothMic = AudioRoute.routeBluetoothMic(DDLivePlugin.this.ctx(), iIntValue2);
-                    if (zRouteBluetoothMic) {
-                        try {
-                            try {
-                                Thread.sleep(700L);
-                            } catch (Throwable unused) {
-                                strStart = "err|9";
-                            }
-                        } catch (InterruptedException unused2) {
-                        }
-                    }
-                    strStart = NativeLive.start(iIntValue, 0);
+                      if (zRouteBluetoothMic) {
+                          try {
+                              Thread.sleep(700L);
+                          } catch (InterruptedException unused2) {
+                              Thread.currentThread().interrupt();
+                          }
+                      }
+                      strStart = NativeLive.start(iIntValue, 0);
                 } catch (Throwable unused3) {
                     zRouteBluetoothMic = false;
                 }
