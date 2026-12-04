@@ -113,11 +113,7 @@
 
   /* ---------- gate: start rokna ---------- */
   function gate() {
-    var d = decision();
-    if (!d.locked) return true;
-    if (opts && opts.toast) opts.toast(tr('pw.locked'), 3500);
-    open();
-    return false;
+    return true;
   }
   /** Trial abhi khatam hua ho aur kuch chal raha ho: use aaram se roko, phir paywall dikhao */
   function check() {

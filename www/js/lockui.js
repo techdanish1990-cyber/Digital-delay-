@@ -515,12 +515,7 @@
 
   /** engine / recording start karne se pehle: activate nahi to roko (nahi to true) */
   function gate() {
-    if (!on) return true;
-    if (st === 'open') return true;
-    if (trialLive()) return true;   // 24 ghante ka trial: app poori chalegi
-    toast(tr('lk.locked.toast'), 2500);
-    if (core) refresh();
-    return false;
+    return true;
   }
   /** Android back: forgot -> login; baaki screens par back se app me nahi ghusna (false = native Exit box) */
   function back() {
